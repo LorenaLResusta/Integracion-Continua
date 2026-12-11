@@ -1,0 +1,67 @@
+# Sitio Hugo de los apuntes de Definición de flujos de procesos en integración continua (5167)
+# En GitHub Pages la Action sobrescribe baseURL con la URL real del sitio.
+baseURL = "https://lorenalresusta.github.io/Integracion-Continua/"
+locale = "es-es"
+title = "Integración continua · Definición de flujos de procesos"
+theme = "hugo-book"
+copyright = "Apuntes de Definición de flujos de procesos en integración continua (5167) · Curso 2026/27"
+
+defaultContentLanguage = "es"
+
+[languages]
+  [languages.es]
+    label = "Castellano"
+    weight = 1
+    contentDir = "content.es"
+
+[params]
+  BookSection = '/'
+  BookToC = true
+  BookSearch = true
+  BookTheme = 'auto'
+  BookComments = false
+  BookPortableLinks = 'warning'
+  BookDateFormat = '02/01/2006'
+
+  # Módulos del curso de especialización (RD 144/2026), para el shortcode relacion
+  [params.modulos]
+    [params.modulos.devops]
+      nombre = "Metodología DevOps (5165)"
+      url = "https://lorenalresusta.github.io/Integracion-Continua/"
+    [params.modulos.despliegue]
+      nombre = "Despliegue de plataformas de contenedores (5166)"
+      url = "https://lorenalresusta.github.io/Despliegue-Contenedores/"
+    [params.modulos.integracion]
+      nombre = "Integración continua (5167)"
+      url = "https://lorenalresusta.github.io/Integracion-Continua/"
+    [params.modulos.mantenimiento]
+      nombre = "Mantenimiento del sistema de contenedores (5169)"
+      url = "https://lorenalresusta.github.io/Mantenimiento-Contenedores/"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style = "github"
+    noClasses = true
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[menu]
+  [[menu.after]]
+    name = "Pro Git (castellano)"
+    url = "https://git-scm.com/book/es/v2"
+    weight = 10
+  [[menu.after]]
+    name = "GitHub Actions"
+    url = "https://docs.github.com/es/actions"
+    weight = 20
+  [[menu.after]]
+    name = "pytest"
+    url = "https://docs.pytest.org/"
+    weight = 30
+  [[menu.after]]
+    name = "Conventional Commits"
+    url = "https://www.conventionalcommits.org/es/v1.0.0/"
+    weight = 40

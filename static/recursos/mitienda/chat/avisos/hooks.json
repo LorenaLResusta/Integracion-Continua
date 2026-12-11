@@ -1,0 +1,21 @@
+[
+  {
+    "id": "mitienda",
+    "execute-command": "/etc/webhook/mitienda.sh",
+    "include-command-output-in-response": true,
+    "response-headers": [
+      { "name": "Content-Type", "value": "application/json" }
+    ],
+    "pass-arguments-to-command": [
+      { "source": "payload", "name": "user_name" },
+      { "source": "payload", "name": "text" }
+    ],
+    "trigger-rule": {
+      "match": {
+        "type": "value",
+        "value": "{{ getenv \"MM_SLASH_TOKEN\" }}",
+        "parameter": { "source": "payload", "name": "token" }
+      }
+    }
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Servicios de la organización",
+  "type": "object",
+  "required": ["servicios"],
+  "additionalProperties": false,
+  "properties": {
+    "servicios": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["nombre", "region", "talla", "entornos", "propietarios"],
+        "additionalProperties": false,
+        "properties": {
+          "nombre": {"type": "string", "pattern": "^[a-z][a-z0-9-]{2,19}$"},
+          "region": {"enum": ["euw", "eus", "mad"]},
+          "talla": {"enum": ["s", "m", "l"]},
+          "entornos": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string", "pattern": "^(revision|produccion|pr-[0-9]+)$"}
+          },
+          "propietarios": {"enum": ["plataforma", "desarrollo", "direccion"]}
+        }
+      }
+    }
+  }
+}

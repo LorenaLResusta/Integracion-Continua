@@ -1,0 +1,32 @@
+# Alertmanager → canal #alertas de Mattermost (práctica 6.3)
+# Mattermost acepta el formato de Slack, así que se usa slack_configs.
+# La URL del webhook entrante está en secretos/mm_webhook (fuera de Git).
+route:
+  receiver: mattermost
+  group_by: [alertname, entorno]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+  routes:
+    - matchers: [severity="info"]
+      receiver: silencio
+
+receivers:
+  - name: silencio
+  - name: mattermost
+    slack_configs:
+      - api_url_file: /etc/alertmanager/mm_webhook
+        channel: alertas
+        username: Alertmanager
+        send_resolved: true
+        color: '{{ if eq .Status "firing" }}#c62828{{ else }}#2e7d32{{ end }}'
+        title: '{{ if eq .Status "firing" }}ALERTA{{ else }}RESUELTA{{ end }} · {{ .CommonLabels.alertname }}'
+        text: >-
+          {{ range .Alerts }}**{{ .Labels.severity }}** · {{ .Annotations.summary }}
+          {{ if .Labels.entorno }}(entorno {{ .Labels.entorno }}){{ end }}
+          {{ end }}
+
+inhibit_rules:
+  - source_matchers: [severity="critical"]
+    target_matchers: [severity="warning"]
+    equal: [alertname, entorno]

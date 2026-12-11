@@ -1,0 +1,51 @@
+# .github/workflows/avisos.yml · Avisos de MiTienda en Mattermost (5167 · UD06)
+# Se ejecuta en el runner autoalojado de la máquina ci, que sí alcanza Mattermost.
+# Solo con eventos que no ejecutan código de un PR: nunca pull_request.
+name: avisos
+on:
+  workflow_run:
+    workflows: [ci]
+    types: [completed]
+  issues:
+    types: [opened, assigned, labeled, closed, reopened]
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  avisar:
+    # Fallos en cualquier rama; éxitos solo en main (para saber que se ha arreglado)
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion != 'skipped' &&
+       (github.event.workflow_run.conclusion != 'success' || github.event.workflow_run.head_branch == 'main'))
+    runs-on: [self-hosted, avisos]
+    timeout-minutes: 2
+    steps:
+      - name: Componer el mensaje
+        # Los textos del evento (títulos, mensajes de commit) los escribe cualquiera:
+        # se leen con jq del fichero del evento, nunca con ${{ }} dentro del script.
+        run: |
+          case "$GITHUB_EVENT_NAME" in
+            workflow_run) filtro='.workflow_run as $r | {
+                color: (if $r.conclusion == "success" then "#2e7d32" else "#c62828" end),
+                title: "CI \($r.conclusion) · \($r.head_branch)",
+                title_link: $r.html_url,
+                text: "\($r.head_commit.message | split("\n")[0]) · \($r.actor.login)"}' ;;
+            issues) filtro='.issue as $i | {
+                color: "#455a64",
+                title: "Issue #\($i.number) \(.action): \($i.title)",
+                title_link: $i.html_url,
+                text: "Etiquetas: \([$i.labels[].name] | join(", ")) · Asignada a: \([$i.assignees[].login] | join(", ") | if . == "" then "nadie" else . end)"}' ;;
+            release) filtro='.release as $v | {
+                color: "#1565c0",
+                title: "Publicada \($v.tag_name)",
+                title_link: $v.html_url,
+                text: ($v.body // "" | .[0:600])}' ;;
+          esac
+          jq "{username: \"GitHub\", attachments: [$filtro]}" "$GITHUB_EVENT_PATH" > "$RUNNER_TEMP/mensaje.json"
+      - name: Enviar a Mattermost
+        env:
+          MM_WEBHOOK: ${{ secrets.MATTERMOST_WEBHOOK }}
+        run: |
+          curl -fsS --max-time 10 -H 'Content-Type: application/json' \
+            --data @"$RUNNER_TEMP/mensaje.json" "$MM_WEBHOOK"

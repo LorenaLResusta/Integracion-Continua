@@ -1,0 +1,36 @@
+# Resultados de Aprendizaje (RA) y Criterios de Evaluación (CE)
+# Módulo 5167 · Definición de flujos de procesos en integración continua (75 h, 9 ECTS)
+# Curso de especialización en Despliegue de productos software en contenedores
+# Real Decreto 144/2026, de 25 de febrero (BOE núm. 53, de 28 de febrero de 2026), anexo I.
+#
+# Los RA y CE siguen el anexo I del real decreto. La redacción de algunos criterios está
+# abreviada: para un documento oficial (programación, actas) copia el texto literal del BOE:
+# https://www.boe.es/boe/dias/2026/02/28/pdfs/BOE-A-2026-4672.pdf
+RA1:
+  titulo: "Gestiona los repositorios de código fuente y los servicios asociados, aplicando directivas de calidad y de seguridad."
+  ce:
+    a: "Se ha organizado el código en ramas de código estable y ramas de cambios en proceso."
+    b: "Se ha configurado la autenticación y la autorización para la integración con otras herramientas."
+    c: "Se han validado los cambios de forma automatizada: sintaxis, semántica y versiones de las librerías."
+    d: "Se ha comprobado la seguridad del código con software específico."
+    e: "Se han ejecutado periódicamente copias de seguridad y recuperaciones de repositorios de gran tamaño."
+RA2:
+  titulo: "Modifica el código de integración y las plantillas de creación de servicios, validando la integración continua."
+  ce:
+    a: "Se han creado servicios de forma automatizada mediante línea de comandos, API y automatismos."
+    b: "Se han definido los parámetros de los artefactos para el ciclo de vida de los datos de las aplicaciones."
+    c: "Se han definido los parámetros para integrar las versiones del software y su configuración."
+    d: "Se han definido los parámetros para el ciclo de vida de la infraestructura: contenedores, máquinas virtuales, scripts y binarios."
+    e: "Se han definido parámetros reutilizables (nombre, región, recursos, permisos) y se ha comprobado su unicidad."
+    f: "Se ha verificado la idempotencia del código de integración y de las plantillas."
+    g: "Se han resuelto los fallos de ejecución, calidad, seguridad y rendimiento mediante automatización y diagnóstico."
+    h: "Se han verificado en la compilación los parámetros de integración con dependencias externas."
+    i: "Se ha publicado el código validado en la rama estable, resolviendo los conflictos."
+    j: "Se ha cerrado la incidencia en la herramienta de seguimiento."
+RA3:
+  titulo: "Configura los servicios de comunicación y colaboración del equipo, automatizando las interacciones con los repositorios y la gestión de proyectos."
+  ce:
+    a: "Se han empleado plataformas de comunicación y herramientas de gestión de proyectos."
+    b: "Se han interconectado con los repositorios para recibir automáticamente los cambios de estado y de contenido."
+    c: "Se han configurado notificaciones sobre métricas, alertas, estados de las tareas y cambios."
+    d: "Se han relacionado los errores (bugs) con las modificaciones del código."

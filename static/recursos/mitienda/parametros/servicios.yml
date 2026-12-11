@@ -1,0 +1,12 @@
+# Parámetros reutilizables de los servicios de la organización (5167 · UD04)
+servicios:
+  - nombre: mitienda
+    region: euw
+    talla: m
+    entornos: [revision, produccion]
+    propietarios: plataforma
+  - nombre: catalogo
+    region: euw
+    talla: s
+    entornos: [revision]
+    propietarios: desarrollo
