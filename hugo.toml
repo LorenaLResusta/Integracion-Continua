@@ -27,7 +27,7 @@ defaultContentLanguage = "es"
   [params.modulos]
     [params.modulos.devops]
       nombre = "Metodología DevOps (5165)"
-      url = "https://lorenalresusta.github.io/Integracion-Continua/"
+      url = "https://lorenalresusta.github.io/Metodologia-DevOps/"
     [params.modulos.despliegue]
       nombre = "Despliegue de plataformas de contenedores (5166)"
       url = "https://lorenalresusta.github.io/Despliegue-Contenedores/"
