@@ -13,5 +13,6 @@ El **código de integración** es código: se escribe, se prueba, se reutiliza y
 |---|---|
 | [Teoría](/ud03-pipelines/ud03-teoria/) | Componentes de un pipeline, GitHub Actions a fondo, contenedores de servicio, dependencias externas, caché, matrices y artefactos, flujos reutilizables y acciones compuestas, idempotencia, creación automatizada por CLI y API, diagnóstico (4,5 h) |
 | [Prácticas](/ud03-pipelines/ud03-practicas/) | Anatomía de un flujo, pruebas de integración con servicios, rendimiento del pipeline, plantillas, creación automatizada de servicios, reto de diagnóstico y tarea del proyecto (11,5 h) |
+| [Juego](/ud03-pipelines/ud03-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 16 horas (4,5 h de teoría y 11,5 h de prácticas).

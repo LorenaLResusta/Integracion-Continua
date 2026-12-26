@@ -103,6 +103,9 @@ Resolverlo es **decidir** cuál es el código correcto (a veces una mezcla), bor
 
 **Cómo evitar conflictos**: ramas cortas, integrar a menudo, `git pull --rebase` antes de empezar, y cambios de formato masivos en PR separados.
 
+> [!TIP]
+> **¿Has perdido un commit?** Antes de asustarte, escribe `git reflog`. Git recuerda dónde estabas y casi siempre se puede volver.
+
 ## 3. Versiones y etiquetas
 
 Una **etiqueta** (*tag*) marca un *commit* concreto. Las **anotadas** (`git tag -a`) guardan autor, fecha y mensaje, y se pueden **firmar**: son las que se usan para versiones.
@@ -225,6 +228,9 @@ git clone /copias/mitienda-2027-01-15.bundle /tmp/restaurado && git -C /tmp/rest
 {{< recurso tipo="Libro" titulo="Pro Git (en español)" autor="Scott Chacon y Ben Straub" url="https://git-scm.com/book/es/v2" desc="Capítulos 3 (ramas) y 7 (herramientas) para esta unidad." >}}
 {{< recurso tipo="Docs" titulo="Trunk Based Development" autor="trunkbaseddevelopment.com" url="https://trunkbaseddevelopment.com/" desc="La estrategia de ramas que acompaña a la integración continua." >}}
 {{< recurso tipo="Docs" titulo="Endurecimiento de seguridad con OpenID Connect" autor="GitHub Docs" url="https://docs.github.com/es/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect" desc="Cómo un flujo accede a servicios externos sin secretos." >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud01-repositorios/ud01-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

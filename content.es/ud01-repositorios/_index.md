@@ -13,5 +13,6 @@ El repositorio es el punto de partida de la integración continua. En esta unida
 |---|---|
 | [Teoría](/ud01-repositorios/ud01-teoria/) | Estrategias de ramas, fusión y rebase, conflictos, versionado semántico, autenticación y autorización de integraciones, repositorios grandes, copias y recuperación (4 h) |
 | [Prácticas](/ud01-repositorios/ud01-practicas/) | Ramas y conflictos, versiones y etiquetas, accesos de las integraciones, repositorios grandes, copia y restauración, política de ramas y tarea del proyecto (10 h) |
+| [Juego](/ud01-repositorios/ud01-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 14 horas (4 h de teoría y 10 h de prácticas).

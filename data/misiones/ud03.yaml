@@ -1,0 +1,56 @@
+quiz:
+- q: "¿Dónde se guardan los flujos de GitHub Actions?"
+  o: ["En `.github/workflows/`", "En `actions/`", "En la raíz", "En `ci/config`"]
+  e: "Son ficheros YAML."
+  ref: "2-github-actions-a-fondo"
+- q: "¿Qué hace `needs: pruebas` en un trabajo?"
+  o: ["Espera a que termine bien el trabajo `pruebas`", "Lo cancela", "Lo copia", "Lo ejecuta dos veces"]
+  e: "Así no se construye lo que no ha pasado las pruebas."
+  ref: "2-github-actions-a-fondo"
+- q: "Tus pruebas necesitan PostgreSQL. ¿Qué usas?"
+  o: ["Un contenedor de servicio", "La base de producción", "Un fichero de texto", "Nada"]
+  e: "Empieza limpio en cada ejecución."
+  ref: "3-dependencias-externas-contenedores-de-servicio"
+- q: "¿Qué diferencia hay entre caché y artefacto?"
+  o: ["La caché acelera y el artefacto es un resultado que se conserva", "Ninguna", "La caché se entrega al cliente", "El artefacto se borra al acabar el paso"]
+  e: "Un pipeline tiene que funcionar también con la caché vacía."
+  ref: "4-rendimiento-caché-paralelismo-matrices-y-artefactos"
+- q: "¿Qué hace una matriz?"
+  o: ["Ejecuta el mismo trabajo con varias versiones", "Suma resultados", "Ordena los registros", "Reparte tareas al equipo"]
+  e: "Por ejemplo, Python 3.12, 3.13 y 3.14 a la vez."
+  ref: "4-rendimiento-caché-paralelismo-matrices-y-artefactos"
+- q: "¿Qué se hace con código repetido en diez flujos?"
+  o: ["Un flujo reutilizable", "Copiarlo diez veces", "Un solo flujo para todo", "Quitarlo"]
+  e: "Se arregla en un sitio y mejora en todos."
+  ref: "5-plantillas-código-de-integración-reutilizable"
+- q: "Falla en la CI, pero no en tu equipo. ¿Qué comparas?"
+  o: ["Versiones, variables y ficheros que no subiste a Git", "La marca del teclado", "El idioma del teclado", "La hora"]
+  e: "El clásico: un fichero que está en tu disco, pero no en el repositorio."
+  ref: "7-diagnosticar-un-pipeline-que-falla"
+parejas:
+- ["Runner", "Máquina que ejecuta los trabajos"]
+- ["`on:`", "Qué evento lanza el flujo"]
+- ["`steps`", "Pasos de un trabajo"]
+- ["`concurrency`", "Cancela ejecuciones repetidas"]
+- ["`permissions`", "Límites del token"]
+- ["`workflow_call`", "Permite reutilizar el flujo"]
+caza:
+  titulo: "Este flujo de GitHub Actions tiene tres errores"
+  lineas:
+  - ["name: CI"]
+  - ["on: [push, pull_request]"]
+  - ["permissions: write-all", "Da permiso para todo. Para probar basta con contents: read."]
+  - ["jobs:"]
+  - ["  pruebas:"]
+  - ["    runs-on: ubuntu-latest"]
+  - ["    steps:"]
+  - ["      - uses: actions/setup-python@v5"]
+  - ["        with: { python-version: 3.10 }", "YAML lo lee como el número 3.1. Va entre comillas: \"3.10\"."]
+  - ["      - run: pip install -r requirements.txt", "Falta descargar antes el código con actions/checkout."]
+  - ["      - run: pytest"]
+  - ["  imagen:"]
+  - ["    needs: pruebas"]
+  - ["    runs-on: ubuntu-latest"]
+  - ["    steps:"]
+  - ["      - uses: actions/checkout@v4"]
+  - ["      - run: docker build -t web ."]

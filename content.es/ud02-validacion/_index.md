@@ -13,5 +13,6 @@ Cada cambio debe demostrar que no rompe nada antes de entrar. En esta unidad aut
 |---|---|
 | [Teoría](/ud02-validacion/ud02-teoria/) | Pirámide de pruebas, pytest y cobertura, linters y comprobación de tipos, ficheros de bloqueo y auditoría de dependencias, SAST con Semgrep y CodeQL, gestión de hallazgos (3,5 h) |
 | [Prácticas](/ud02-validacion/ud02-practicas/) | Pruebas unitarias y cobertura, sintaxis y semántica, versiones de librerías, análisis de seguridad, reto de vulnerabilidades y tarea del proyecto (8,5 h) |
+| [Juego](/ud02-validacion/ud02-juego/) | Quiz, parejas y caza de errores para ganar la medalla |
 
 **Duración:** 12 horas (3,5 h de teoría y 8,5 h de prácticas).
