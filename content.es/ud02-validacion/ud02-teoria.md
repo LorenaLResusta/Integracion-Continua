@@ -81,6 +81,9 @@ La **cobertura** mide qué líneas (o ramas de los `if`) se ejecutan durante las
 
 Una prueba que a veces pasa y a veces falla (*flaky*) es peor que no tenerla: el equipo deja de fiarse de la CI. Causas típicas: dependencia del orden, de la hora, de la red, de datos compartidos. Se arreglan o se ponen en **cuarentena** con una *issue*, nunca se ignoran sin más.
 
+> [!TIP]
+> **Rompe el código a propósito.** Cambia un `+` por un `-` y lanza las pruebas. Si siguen en verde, no están probando nada.
+
 ## 3. Sintaxis y semántica
 
 - **Linters**: detectan errores y malas prácticas sin ejecutar el código (variable sin usar, `except:` genérico, comparación con `None` mal escrita). Ruff integra cientos de reglas de otros linters y es muy rápido.
@@ -172,6 +175,9 @@ c.execute("SELECT * FROM producto WHERE nombre = %s", (nombre,))
 {{< recurso tipo="Docs" titulo="Ruff" autor="Astral" url="https://docs.astral.sh/ruff/" desc="Linter y formateador de Python, con las reglas de Bandit incluidas." >}}
 {{< recurso tipo="Interactivo" titulo="Semgrep Playground" autor="Semgrep" url="https://semgrep.dev/playground/new" desc="Escribe y prueba reglas en el navegador." >}}
 {{< recurso tipo="Docs" titulo="OWASP Top 10 (en español)" autor="OWASP" url="https://owasp.org/Top10/es/" desc="Los riesgos de seguridad más importantes en aplicaciones web." >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud02-validacion/ud02-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

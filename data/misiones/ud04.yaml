@@ -1,0 +1,48 @@
+quiz:
+- q: "¿Qué es un artefacto?"
+  o: ["El resultado de construir: una imagen, un paquete, un ejecutable", "Un error", "Un comentario", "Una rama"]
+  e: "Se construye una vez y se usa en todos los entornos."
+  ref: "1-artefactos-y-registros"
+- q: "¿Por qué no se reconstruye la imagen para producción?"
+  o: ["Podría ser distinta de la que se probó", "Porque es caro", "Porque está prohibido", "Porque no hay espacio"]
+  e: "Se promociona la misma imagen y cambia solo la configuración."
+  ref: "1-artefactos-y-registros"
+- q: "¿Cómo recibe la misma imagen valores distintos en cada entorno?"
+  o: ["Con variables de entorno o ficheros montados", "Con una imagen por entorno", "Editando dentro del contenedor", "No puede"]
+  e: "Es uno de los principios de las aplicaciones de doce factores."
+  ref: "2-versión-y-configuración-parámetros-de-integración"
+- q: "¿Qué demuestra la procedencia (SLSA) de un artefacto?"
+  o: ["Quién, cuándo y con qué código se construyó", "Que no tiene fallos", "Que es rápido", "Que es gratis"]
+  e: "Permite detectar una imagen que no salió de tu pipeline."
+  ref: "3-saber-qué-hay-dentro-y-quién-lo-hizo"
+- q: "El registro de imágenes ocupa 2 TB. ¿Qué falta?"
+  o: ["Una política de retención", "Más discos", "Otro registro", "Nada"]
+  e: "Se conservan las versiones publicadas y se borran las de prueba antiguas."
+  ref: "4-ciclo-de-vida-de-los-artefactos-y-de-los-datos"
+- q: "¿Qué se hace con el entorno temporal de un PR cuando se cierra?"
+  o: ["Se destruye de forma automática", "Se deja por si acaso", "Se convierte en producción", "Se copia"]
+  e: "Los entornos olvidados cuestan dinero y son una puerta más."
+  ref: "5-ciclo-de-vida-de-la-infraestructura"
+- q: "¿Qué parámetros deben ser únicos por entorno?"
+  o: ["Nombres, puertos y dominios", "El código", "La versión de Python", "La licencia"]
+  e: "Si se repiten, un entorno pisa al otro."
+  ref: "6-parámetros-reutilizables-y-únicos"
+parejas:
+- ["Digest", "Identifica el contenido exacto"]
+- ["SBOM", "Lista de componentes"]
+- ["Firma", "Demuestra el origen"]
+- ["Migración", "Cambio en el esquema de datos"]
+- ["Retención", "Cuánto tiempo se guarda"]
+- ["Promocionar", "Pasar el mismo artefacto de entorno"]
+caza:
+  titulo: "Publicación de una imagen con tres errores"
+  lineas:
+  - ["VERSION=2.3.0"]
+  - ["docker build -t registro.example/web:$VERSION ."]
+  - ["trivy image registro.example/web:$VERSION"]
+  - ["# hay dos fallos críticos con solución, pero hay prisa", "Se corrigen antes de publicar. Para eso se analiza."]
+  - ["docker push registro.example/web:$VERSION"]
+  - ["cosign sign registro.example/web:$VERSION", "Se firma el digest (web@sha256:...). La etiqueta puede cambiar después."]
+  - ["# despliegue en revisión: DB_HOST=db.revision"]
+  - ["# para producción se reconstruye con otra configuración", "Se despliega la misma imagen y solo cambian las variables."]
+  - ["docker image prune -f"]

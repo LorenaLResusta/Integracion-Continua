@@ -71,6 +71,9 @@ La acción `docker/metadata-action` calcula etiquetas y metadatos a partir del e
 
 Una misma etiqueta puede contener imágenes para `linux/amd64` y `linux/arm64` (un **índice de imágenes**). Buildx las construye con `--platform linux/amd64,linux/arm64` (con emulación QEMU o ejecutores de cada arquitectura).
 
+> [!WARNING]
+> **Error típico:** construir una imagen para pruebas y otra para producción. Lo que has probado no es lo que publicas. Construye una vez y cambia la configuración.
+
 ## 3. Saber qué hay dentro y quién lo hizo
 
 | Elemento | Qué responde | Herramientas |
@@ -210,6 +213,9 @@ Si dos personas añaden a la vez el mismo nombre en ramas distintas, la comproba
 {{< recurso tipo="Docs" titulo="Sigstore y cosign" autor="Sigstore" url="https://docs.sigstore.dev/" desc="Firma sin claves y verificación de artefactos." >}}
 {{< recurso tipo="Docs" titulo="SLSA" autor="OpenSSF" url="https://slsa.dev/" desc="Niveles de seguridad de la cadena de suministro y procedencia." >}}
 {{< recurso tipo="Docs" titulo="Alembic" autor="SQLAlchemy" url="https://alembic.sqlalchemy.org/" desc="Migraciones de base de datos versionadas para Python." >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud04-artefactos/ud04-juego/): quiz, parejas y caza de errores.
 
 ## Referencias
 

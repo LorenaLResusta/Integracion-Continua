@@ -1,0 +1,56 @@
+quiz:
+- q: "¿Qué se comprueba primero en un pipeline?"
+  o: ["Lo más rápido: formato y sintaxis", "Las pruebas de interfaz", "El despliegue", "La carga"]
+  e: "Así el fallo tonto aparece en segundos."
+  ref: "1-qué-se-valida-y-dónde"
+- q: "¿Qué comprueba una prueba de integración?"
+  o: ["Que varias piezas funcionan juntas", "Una función aislada", "El color de un botón", "La velocidad de la red"]
+  e: "Por ejemplo, tu código con una base de datos real."
+  ref: "2-pruebas"
+- q: "Una prueba falla una de cada diez veces sin cambiar el código. ¿Qué haces?"
+  o: ["Buscar la causa y arreglarla", "Relanzar hasta que pase", "Borrarla sin mirar", "Ignorarla"]
+  e: "Si el equipo se acostumbra a relanzar, dejará de creer en los avisos."
+  ref: "2-pruebas"
+- q: "¿Qué diferencia un error de sintaxis de uno semántico?"
+  o: ["El sintáctico no se puede leer y el semántico se lee, pero no tiene sentido", "Son iguales", "El semántico es de ortografía", "El sintáctico es más grave"]
+  e: "`edad = \"doce\" + 1` está bien escrito y falla."
+  ref: "3-sintaxis-y-semántica"
+- q: "¿Qué indica una versión como `~=3.1`?"
+  o: ["Acepta 3.1 y posteriores de la serie 3", "Solo 3.1 exacta", "Cualquier versión", "La última beta"]
+  e: "Para repetir exactamente la instalación hace falta un fichero de bloqueo."
+  ref: "4-versiones-de-las-librerías"
+- q: "¿Qué busca un análisis SAST?"
+  o: ["Patrones inseguros en el código", "Puertos abiertos", "Ficheros grandes", "Faltas de ortografía"]
+  e: "No ejecuta el programa. Eso lo hace DAST."
+  ref: "5-seguridad-del-código-sast"
+- q: "Tienes un 100 % de cobertura. ¿Qué garantiza?"
+  o: ["Que cada línea se ha ejecutado, no que sea correcta", "Que no hay errores", "Que es seguro", "Que va rápido"]
+  e: "Una prueba sin comprobaciones también suma cobertura."
+  ref: "2-pruebas"
+parejas:
+- ["Prueba unitaria", "Una función aislada"]
+- ["Prueba E2E", "El recorrido completo"]
+- ["Linter", "Errores y estilo sin ejecutar"]
+- ["Formateador", "Coloca el código de forma uniforme"]
+- ["Falso positivo", "Aviso de algo que no es un fallo"]
+- ["Fichero de bloqueo", "Versiones exactas instaladas"]
+caza:
+  titulo: "Estas pruebas de Python tienen tres errores"
+  lineas:
+  - ["from tienda import total, conecta"]
+  - [""]
+  - ["def test_total_suma():"]
+  - ["    assert total([10, 5]) == 15"]
+  - [""]
+  - ["def test_total_con_descuento():"]
+  - ["    total([100], descuento=10)", "No comprueba nada. Falta assert ... == 90."]
+  - [""]
+  - ["def test_total_vacio():"]
+  - ["    assert total([]) == 0"]
+  - [""]
+  - ["def test_pedido():"]
+  - ["    con = conecta(\"produccion\")", "Una prueba nunca toca producción. Se usa una base de datos de pruebas."]
+  - ["    assert con.cuenta(\"pedido\") >= 0"]
+  - [""]
+  - ["def test_precio():"]
+  - ["    assert total([0.1, 0.2]) == 0.3", "Los decimales no son exactos: se usa pytest.approx(0.3)."]

@@ -41,6 +41,9 @@ La especificación [Conventional Commits](https://www.conventionalcommits.org/es
 
 Con *Squash and merge*, el **título del PR** se convierte en el mensaje del *commit*: basta con validar el título del PR en la CI.
 
+> [!TIP]
+> **Completa la frase:** «si aplico este commit, se…». «Se corrige el total del carrito» funciona. «Se cosas varias», no.
+
 ## 2. Estrategias de fusión en la rama estable
 
 | Estrategia | Resultado | Cuándo |
@@ -118,3 +121,6 @@ Herramientas como **release-please** o **semantic-release** leen los *commits* c
 {{< recurso tipo="Docs" titulo="Conventional Commits (en español)" autor="conventionalcommits.org" url="https://www.conventionalcommits.org/es/v1.0.0/" desc="La especificación completa con ejemplos." >}}
 {{< recurso tipo="Docs" titulo="Administrar una cola de fusión" autor="GitHub Docs" url="https://docs.github.com/es/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue" desc="Cómo activarla y adaptar la CI con merge_group." >}}
 {{< recurso tipo="Docs" titulo="release-please" autor="Google" url="https://github.com/googleapis/release-please" desc="Versiones, CHANGELOG y releases a partir de los commits." >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud05-rama-estable/ud05-juego/): quiz, parejas y caza de errores.

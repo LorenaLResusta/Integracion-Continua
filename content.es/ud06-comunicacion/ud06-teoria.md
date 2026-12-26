@@ -105,6 +105,9 @@ En [Metodología DevOps](https://lorenalresusta.github.io/Metodologia-DevOps/) P
 
 Los cambios de estado relevantes de una tarea (abierta, asignada, etiquetada como error, cerrada) se pueden anunciar en el canal del equipo con los eventos `issues` de GitHub. Para el resto, el tablero es la fuente de verdad: el chat no sustituye al tablero.
 
+> [!TIP]
+> **Antes de crear un aviso, decide qué hará quien lo lea.** Si la respuesta es «nada», no es un aviso: es ruido.
+
 ## 4. Relacionar los errores con el código
 
 Cuando aparece un error, hay que responder tres preguntas: **qué cambio lo introdujo**, **qué cambio lo corrige** y **qué versiones están afectadas**. La trazabilidad que has construido en las unidades anteriores lo hace posible.
@@ -195,3 +198,6 @@ Las métricas sirven para que el equipo **mejore su proceso**, comparándose con
 {{< recurso tipo="Docs" titulo="git bisect" autor="Pro Git" url="https://git-scm.com/book/es/v2/Herramientas-de-Git-Depuraci%C3%B3n-con-Git" desc="Depuración con blame y bisect." >}}
 {{< recurso tipo="Docs" titulo="Configuración de Alertmanager" autor="Prometheus" url="https://prometheus.io/docs/alerting/latest/configuration/" desc="Rutas, agrupación, inhibición y receptores." >}}
 {{< recurso tipo="Web" titulo="DORA" autor="Google Cloud" url="https://dora.dev/" desc="Las métricas, la investigación y la guía para medirlas." >}}
+
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud06-comunicacion/ud06-juego/): quiz, parejas y caza de errores.

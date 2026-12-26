@@ -1,0 +1,52 @@
+quiz:
+- q: "¿Qué es un webhook?"
+  o: ["Una llamada HTTP que un servicio hace cuando ocurre algo", "Un virus", "Un canal de chat", "Un tipo de rama"]
+  e: "GitHub avisa y tu servicio reacciona."
+  ref: "2-interconectar-el-repositorio-y-el-chat"
+- q: "¿Cómo compruebas que un webhook viene de verdad de GitHub?"
+  o: ["Verificando su firma HMAC", "Mirando la hora", "Por el idioma", "No se puede"]
+  e: "Cualquiera que conozca la URL podría enviar datos falsos."
+  ref: "2-interconectar-el-repositorio-y-el-chat"
+- q: "El canal recibe 300 avisos al día y nadie los lee. ¿Qué haces?"
+  o: ["Avisar solo de lo que exige una acción", "Añadir otro canal igual", "Poner sonido", "Repetirlos"]
+  e: "Demasiados avisos equivalen a ninguno."
+  ref: "3-notificaciones-que-sirven"
+- q: "¿Qué debe incluir un aviso de fallo?"
+  o: ["Qué ha fallado, dónde y un enlace al registro", "Solo «ERROR»", "Un gif", "El registro entero"]
+  e: "Quien lo lee tiene que poder actuar en un clic."
+  ref: "3-notificaciones-que-sirven"
+- q: "¿Qué encuentra `git bisect`?"
+  o: ["El commit que introdujo un fallo", "El fichero más grande", "Las ramas viejas", "Al culpable"]
+  e: "Divide el historial por la mitad en cada paso."
+  ref: "4-relacionar-los-errores-con-el-código"
+- q: "¿Qué dato permite saber qué versión provocó un error?"
+  o: ["La versión o el commit incluido en el informe de error", "La IP", "El navegador", "La fecha de nacimiento"]
+  e: "Etiqueta cada despliegue con su commit."
+  ref: "4-relacionar-los-errores-con-el-código"
+- q: "¿Qué métrica DORA mide cuánto tardas en recuperar el servicio?"
+  o: ["El tiempo de recuperación tras un despliegue fallido", "La frecuencia de despliegue", "El plazo de entrega", "El número de commits"]
+  e: "Sirve para mejorar al equipo, nunca para comparar personas."
+  ref: "5-medir-el-equipo-las-métricas-dora"
+parejas:
+- ["Issue", "Tarea o fallo registrado"]
+- ["Webhook entrante", "Publica mensajes en el chat"]
+- ["Fatiga de alertas", "Se ignoran por exceso"]
+- ["ChatOps", "Operar desde el chat"]
+- ["Frecuencia de despliegue", "Cada cuánto se publica"]
+- ["Tasa de fallo", "Despliegues que causan problemas"]
+caza:
+  titulo: "Aviso automático de fallos con tres errores"
+  lineas:
+  - ["name: Aviso"]
+  - ["on:"]
+  - ["  workflow_run:"]
+  - ["    workflows: [CI]"]
+  - ["    types: [completed]"]
+  - ["jobs:"]
+  - ["  avisa:"]
+  - ["    runs-on: ubuntu-latest", "Falta la condición if: conclusion == 'failure'. Así avisa también cuando todo va bien."]
+  - ["    steps:"]
+  - ["      - run: |"]
+  - ["          curl -X POST https://chat.example/hooks/abc123secreto \\", "La URL del webhook es un secreto. Va en secrets."]
+  - ["            -H \"Content-Type: application/json\" \\"]
+  - ["            -d '{\"text\": \"Ha fallado algo\"}'", "No dice qué ni dónde. Falta el flujo, la rama y el enlace a la ejecución."]

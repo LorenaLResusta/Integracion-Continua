@@ -1,0 +1,49 @@
+quiz:
+- q: "¿Qué debe cumplir siempre la rama estable?"
+  o: ["Que se pueda desplegar en cualquier momento", "Que tenga muchos commits", "Que la edite una sola persona", "Que no cambie"]
+  e: "Por eso todo entra probado y revisado."
+  ref: "1-ramas-estables-y-ramas-de-trabajo"
+- q: "¿Qué hace `git rebase main` en tu rama?"
+  o: ["Vuelve a colocar tus commits detrás de los últimos de main", "Borra main", "Crea una etiqueta", "Sube los cambios"]
+  e: "Reescribe tus commits: no lo hagas en una rama compartida."
+  ref: "2-fusionar-rebasar-y-resolver-conflictos"
+- q: "Aparecen `<<<<<<<` y `>>>>>>>` en un fichero. ¿Qué haces?"
+  o: ["Elegir o combinar las dos versiones y quitar las marcas", "Subirlo así", "Borrar el fichero", "Reinstalar Git"]
+  e: "Después pasa las pruebas: sin marcas no quiere decir que funcione."
+  ref: "2-fusionar-rebasar-y-resolver-conflictos"
+- q: "En 3.0.0, ¿qué ha cambiado respecto a 2.9.4?"
+  o: ["Algo incompatible", "Solo un arreglo", "Solo documentación", "Nada"]
+  e: "Mayor, menor, parche: rompe, añade, corrige."
+  ref: "3-versiones-y-etiquetas"
+- q: "¿Cómo guardas ficheros binarios enormes en un repositorio?"
+  o: ["Con Git LFS o fuera del repositorio", "Comprimidos en un commit", "Partidos en trozos", "En una rama aparte"]
+  e: "Git guarda cada versión y el repositorio crecería sin parar."
+  ref: "5-repositorios-grandes"
+- q: "¿Es GitHub una copia de seguridad?"
+  o: ["No basta: un borrado o una cuenta robada también le afectan", "Sí, siempre", "Solo en repositorios públicos", "Solo con etiquetas"]
+  e: "Haz una copia espejo en otro sitio y prueba a restaurarla."
+  ref: "6-copias-de-seguridad-y-recuperación"
+- q: "¿Qué ventaja tiene una GitHub App frente a un token personal?"
+  o: ["Permisos concretos y credenciales de corta duración", "Es más bonita", "No necesita permisos", "Funciona sin red"]
+  e: "No depende de la cuenta de una persona que puede irse."
+  ref: "4-autenticación-y-autorización-de-las-integraciones"
+parejas:
+- ["Etiqueta anotada", "Marca una versión con autor y mensaje"]
+- ["`git reflog`", "Recupera commits perdidos"]
+- ["Clon superficial", "Trae poco historial"]
+- ["`git clone --mirror`", "Copia todas las referencias"]
+- ["Token personal", "Credencial de una persona"]
+- ["SemVer", "mayor.menor.parche"]
+caza:
+  titulo: "Rutina de publicación con tres errores"
+  lineas:
+  - ["git switch main"]
+  - ["git pull --ff-only"]
+  - ["git log --oneline v1.4.0..HEAD"]
+  - ["# hay un cambio incompatible en la API"]
+  - ["git tag v1.4.1", "Un cambio incompatible sube la versión mayor: v2.0.0."]
+  - ["git push origin main"]
+  - ["# la etiqueta ya se sube sola con el push", "Las etiquetas no viajan con el push normal: git push origin v2.0.0."]
+  - ["# compruebo la publicación"]
+  - ["# la etiqueta estaba mal: la muevo a otro commit sin avisar", "Quien ya la descargó tendría otro código con el mismo número. Se publica una versión nueva."]
+  - ["git push origin --delete arregla-carrito"]

@@ -274,6 +274,9 @@ Herramientas de diagnóstico:
 {{< recurso tipo="Docs" titulo="Reutilizar flujos de trabajo" autor="GitHub Docs" url="https://docs.github.com/es/actions/sharing-automations/reusing-workflows" desc="workflow_call, entradas, secretos y salidas." >}}
 {{< recurso tipo="Docs" titulo="Fortalecimiento de seguridad para GitHub Actions" autor="GitHub Docs" url="https://docs.github.com/es/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions" desc="Inyección de órdenes, permisos y acciones de terceros." >}}
 
+> [!TIP]
+> **Ponte a prueba.** ¿Has terminado la unidad? Intenta ganar la medalla en el [juego](/ud03-pipelines/ud03-juego/): quiz, parejas y caza de errores.
+
 ## Referencias
 
 - Humble, J. y Farley, D. *Continuous Delivery*. Addison-Wesley, 2010.

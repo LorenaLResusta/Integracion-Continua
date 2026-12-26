@@ -1,0 +1,47 @@
+quiz:
+- q: "¿Qué tipo de commit usas al añadir una función?"
+  o: ["`feat:`", "`fix:`", "`chore:`", "`docs:`"]
+  e: "`feat` sube la versión menor y `fix`, el parche."
+  ref: "1-commits-convencionales"
+- q: "¿Cómo se marca un cambio incompatible?"
+  o: ["`feat!:` o `BREAKING CHANGE:` en el pie", "`fix:`", "Con mayúsculas", "Con dos commits"]
+  e: "Sube la versión mayor."
+  ref: "1-commits-convencionales"
+- q: "¿Qué consigues con squash merge?"
+  o: ["Un solo commit limpio por PR", "Conservar todos los commits", "Borrar el historial de main", "Evitar la revisión"]
+  e: "A cambio, se pierde el detalle de los pasos intermedios."
+  ref: "2-estrategias-de-fusión-en-la-rama-estable"
+- q: "¿Qué hace una cola de fusión?"
+  o: ["Prueba cada PR junto con los que van delante", "Ordena por antigüedad del equipo", "Quita las pruebas", "Fusiona a ciegas"]
+  e: "Evita que dos cambios correctos se rompan entre sí."
+  ref: "3-la-cola-de-fusión"
+- q: "¿Cómo se reducen los conflictos?"
+  o: ["Con ramas cortas y PR pequeños", "Con ramas de un mes", "Trabajando de uno en uno", "Sin revisar"]
+  e: "Cuanto más tardas en integrar, más se aleja main."
+  ref: "4-conflictos-al-integrar"
+- q: "¿Qué fichero se resuelve mejor volviéndolo a generar?"
+  o: ["El fichero de bloqueo de dependencias", "El README", "El código", "La licencia"]
+  e: "Combinarlo a mano suele dejarlo incoherente."
+  ref: "4-conflictos-al-integrar"
+- q: "¿Para quién son las notas de versión?"
+  o: ["Para quien usa el programa", "Para Git", "Para el servidor", "Para nadie"]
+  e: "Dicen qué cambia y qué hay que hacer al actualizar."
+  ref: "5-versiones-notas-de-versión-y-cierre-de-incidencias"
+parejas:
+- ["`docs:`", "Solo documentación"]
+- ["`refactor:`", "Cambia el código, no lo que hace"]
+- ["Merge commit", "Conserva la historia de la rama"]
+- ["Rebase and merge", "Historia lineal, commit a commit"]
+- ["release-please", "Prepara la versión y las notas"]
+- ["`git revert`", "Deshace con un commit nuevo"]
+caza:
+  titulo: "Historial de una rama con tres errores"
+  lineas:
+  - ["feat(carrito): añade códigos de descuento"]
+  - ["fix(pago): evita el doble cobro al recargar"]
+  - ["fix: cambia el formato de la API de pedidos y rompe a los clientes", "Es incompatible: feat!: o BREAKING CHANGE. Como fix, solo subiría el parche."]
+  - ["docs: explica cómo aplicar un descuento"]
+  - ["arreglos varios", "No sigue el formato y no aparecerá en las notas. Necesita tipo y descripción."]
+  - ["test(carrito): cubre el descuento del 100 %"]
+  - ["feat: añade el buscador, actualiza Python y cambia los colores", "Son tres cambios. Van en commits o PR separados para poder deshacer uno solo."]
+  - ["chore: actualiza las dependencias"]
