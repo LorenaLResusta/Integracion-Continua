@@ -31,6 +31,8 @@ Definir los parámetros que integran la versión del software y su configuració
 
 #### Desarrollo
 
+{{< ilustra id="ud04-p-version" alt="La versión y el commit de Git entran en la construcción como argumentos y quedan escritos en la etiqueta y en los metadatos de la imagen. Al revés, desde una imagen se puede llegar al commit exacto." pie="Al terminar, desde cualquier imagen tienes que poder volver a su commit." >}}
+
 {{% steps %}}
 
 1. **La versión entra en la imagen.** Cambia el `Dockerfile` de la API para recibir la versión y la revisión como argumentos:

@@ -97,6 +97,8 @@ Un aviso solo es útil si alguien tiene que **hacer algo** al leerlo. El exceso 
 - **Quién** lo ha provocado o a quién le toca.
 - **Gravedad**, con un color o una etiqueta coherentes en todos los avisos.
 
+{{< ilustra id="ud06-aviso" alt="Dos avisos en el chat. El malo dice: ha fallado. El bueno dice qué ha fallado, dónde, desde cuándo, a quién le toca y lleva el enlace al registro." pie="Con el segundo se puede empezar a trabajar sin preguntar nada." >}}
+
 ### Alertas de producción
 
 En [Metodología DevOps](https://lorenalresusta.github.io/Metodologia-DevOps/) Prometheus evaluaba las reglas y **Alertmanager** decidía a quién avisar. Alertmanager **agrupa** las alertas relacionadas en un solo mensaje, **inhibe** las menos graves cuando ya hay una crítica del mismo problema, permite **silenciarlas** durante un mantenimiento y avisa también cuando la alerta **se resuelve**. Mattermost acepta el formato de mensajes de Slack, así que Alertmanager le envía avisos con su receptor `slack_configs`.
@@ -156,6 +158,8 @@ Las cuatro métricas del programa de investigación **DORA** miden si la entrega
 | **Tiempo de recuperación** | Cuánto se tarda en arreglar un fallo en producción | Apertura → cierre de las *issues* `incidente` |
 
 Las métricas sirven para que el equipo **mejore su proceso**, comparándose consigo mismo a lo largo del tiempo. No sirven para comparar personas ni para ponerles nota: si se usan así, la gente aprende a maquillarlas.
+
+{{< ilustra id="ud01-dora" alt="Las cuatro métricas DORA. Dos de velocidad: cada cuánto se despliega y cuánto tarda un cambio en llegar. Dos de estabilidad: qué parte de los cambios falla y cuánto se tarda en recuperar." pie="Dos miden rapidez y dos miden estabilidad: hacen falta las cuatro." >}}
 
 ## Resumen
 

@@ -38,6 +38,8 @@ La integración continua termina produciendo un **artefacto**: algo que se puede
 
 Los registros OCI ya no guardan solo imágenes: cualquier fichero se puede publicar como **artefacto OCI** (con `oras push`) y asociarse a una imagen (su SBOM, su firma).
 
+{{< ilustra id="ud04-una-vez" alt="Se construye la imagen una sola vez y se guarda en el registro. De ahí la misma imagen, con la misma huella, va a pruebas y luego a producción. No se vuelve a construir para cada entorno." pie="Construir una vez y desplegar la misma en todas partes: la huella no cambia." >}}
+
 ## 2. Versión y configuración: parámetros de integración
 
 ### 2.1 Etiquetas de una imagen
@@ -50,6 +52,8 @@ Los registros OCI ya no guardan solo imágenes: cualquier fichero se puede publi
 | `main`, `edge` | Sí | Lo último de la rama principal (revisión) |
 | `latest` | Sí | **Evitar en despliegues**: no dice qué hay dentro |
 | `@sha256:…` (*digest*) | **Inmutable de verdad** | Lo que debe desplegarse en producción |
+
+{{< ilustra id="ud04-etiquetas" alt="Una etiqueta como latest se puede mover: ayer apuntaba a la imagen A y hoy a la B. Una huella sha256 siempre señala la misma imagen." pie="La etiqueta es una pegatina que se puede cambiar de sitio; la huella no." >}}
 
 ### 2.2 Metadatos OCI
 
@@ -73,6 +77,8 @@ Una misma etiqueta puede contener imágenes para `linux/amd64` y `linux/arm64` (
 
 > [!WARNING]
 > **Error típico:** construir una imagen para pruebas y otra para producción. Lo que has probado no es lo que publicas. Construye una vez y cambia la configuración.
+
+{{< ilustra id="ud04-multiarquitectura" alt="Un mismo nombre, catalogo:1.4.2, contiene dos imágenes: una para procesadores amd64 y otra para arm64. Cada equipo descarga la suya sin tener que elegir." pie="Un nombre, dos imágenes: Docker coge la que corresponde." >}}
 
 ## 3. Saber qué hay dentro y quién lo hizo
 
