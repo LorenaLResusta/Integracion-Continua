@@ -122,6 +122,8 @@ Las pruebas de integración necesitan PostgreSQL y Redis **de verdad**. GitHub A
           DB_HOST: localhost
 ```
 
+{{< ilustra id="ud03-servicios" alt="El trabajo de pruebas levanta un contenedor con la base de datos, espera a que esté lista, ejecuta las pruebas contra ella y al terminar lo borra todo." pie="Una base de datos de usar y tirar para cada ejecución." >}}
+
 Verificar la integración con dependencias externas **en la compilación** incluye además:
 
 - Que las **versiones** de los servicios de prueba coinciden con las de producción (`postgres:17`, no `postgres:latest`).
@@ -142,6 +144,8 @@ Un pipeline lento se ejecuta menos y se espera menos: objetivo, **menos de 10 mi
 | **Fallar rápido** | Lo barato primero (`estatico` antes que `integracion`) | No gastar en lo que ya ha fallado |
 | **Filtrar** | `paths`, `paths-ignore`, `concurrency` con `cancel-in-progress` | No ejecutar lo innecesario |
 | **Artefactos** | `actions/upload-artifact` para pasar ficheros entre trabajos o guardar informes, con `retention-days` | — |
+
+{{< ilustra id="ud03-paralelo" alt="En serie, cuatro trabajos de dos, tres, cuatro y un minuto tardan diez. En paralelo, los tres primeros se hacen a la vez y el último espera: cinco minutos en total." pie="En paralelo se tarda lo que tarde el más lento, más lo que tenga que esperar." >}}
 
 ## 5. Plantillas: código de integración reutilizable
 

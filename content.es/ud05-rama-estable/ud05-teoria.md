@@ -52,6 +52,8 @@ Con *Squash and merge*, el **título del PR** se convierte en el mensaje del *co
 | ***Rebase and merge*** | Los *commits* del PR uno a uno, lineales | Cuando cada *commit* del PR es significativo |
 | ***Merge commit*** | Un *commit* de fusión | Historial completo con bifurcaciones |
 
+{{< ilustra id="ud05-estrategias" alt="Tres formas de llevar una rama con dos commits a main. Merge conserva los dos y añade uno de fusión. Squash los convierte en uno. Rebase los copia detrás del último, en línea." pie="El mismo trabajo, tres historias distintas." >}}
+
 ## 3. La cola de fusión
 
 Con la regla «la rama debe estar actualizada», si cinco PR están aprobados a la vez, cada uno tiene que actualizarse y volver a pasar la CI cuando se fusiona el anterior: se forma un atasco. Sin esa regla, dos PR que pasan por separado pueden romper `main` **juntos** (el «*semantic conflict*»).

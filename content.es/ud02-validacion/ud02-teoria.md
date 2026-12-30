@@ -77,6 +77,8 @@ def test_info_devuelve_version(cliente, monkeypatch):
 
 La **cobertura** mide qué líneas (o ramas de los `if`) se ejecutan durante las pruebas: `pytest --cov=app`. Útil para encontrar código **sin probar**, pero una cobertura alta no garantiza buenas pruebas: una prueba sin `assert` también «cubre». Se suele exigir un mínimo (`--cov-fail-under=80`) y, sobre todo, que **no baje** en cada PR.
 
+{{< ilustra id="ud02-cobertura" alt="Una función con un if. La prueba solo usa un pedido de 50 euros, así que la línea del descuento no se ejecuta nunca: aparece en rojo. Cobertura, 3 de 4 líneas, 75 por ciento." pie="En rojo, la línea que ninguna prueba ha ejecutado: ahí puede haber un fallo sin ver." >}}
+
 ### 2.4 Pruebas deterministas
 
 Una prueba que a veces pasa y a veces falla (*flaky*) es peor que no tenerla: el equipo deja de fiarse de la CI. Causas típicas: dependencia del orden, de la hora, de la red, de datos compartidos. Se arreglan o se ponen en **cuarentena** con una *issue*, nunca se ignoran sin más.

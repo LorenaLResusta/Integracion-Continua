@@ -75,6 +75,8 @@ if os.environ.get("FUNCION_RECOMENDACIONES") == "on":
     productos = ordenar_por_recomendacion(productos)
 ```
 
+{{< ilustra id="ud01-feature-flag" alt="El código nuevo ya está desplegado, pero detrás de un interruptor. Con el interruptor apagado, los usuarios ven la versión de siempre; encendido para el 10 por ciento, solo ellos ven la nueva." pie="Desplegar y activar son dos cosas distintas." >}}
+
 ## 2. Fusionar, rebasar y resolver conflictos
 
 | Operación | Qué hace | Historial |
@@ -103,6 +105,8 @@ Resolverlo es **decidir** cuál es el código correcto (a veces una mezcla), bor
 
 **Cómo evitar conflictos**: ramas cortas, integrar a menudo, `git pull --rebase` antes de empezar, y cambios de formato masivos en PR separados.
 
+{{< ilustra id="ud04-conflicto" alt="Dos ramas cambian la misma línea: una pone altura 753 metros y otra 752. Git no sabe cuál es la buena y deja las dos entre marcas para que decida una persona." pie="Git junta solo los cambios que no se pisan. Si tocan la misma línea, decides tú." >}}
+
 > [!TIP]
 > **¿Has perdido un commit?** Antes de asustarte, escribe `git reflog`. Git recuerda dónde estabas y casi siempre se puede volver.
 
@@ -122,6 +126,8 @@ Una **etiqueta** (*tag*) marca un *commit* concreto. Las **anotadas** (`git tag 
 | Versión preliminar | sufijo | 2.0.0-rc.1 |
 
 Las versiones se pueden calcular **automáticamente** a partir de los mensajes de *commit* (UD05).
+
+{{< ilustra id="ud08-semver" alt="La versión 2.4.1 por partes. 2 es la mayor: sube si algo deja de ser compatible. 4 es la menor: sube si se añade algo. 1 es el parche: sube si solo se arreglan fallos." pie="Qué número sube según el cambio." >}}
 
 ## 4. Autenticación y autorización de las integraciones
 
